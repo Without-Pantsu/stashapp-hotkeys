@@ -1,0 +1,349 @@
+.stash-hotkeys-page {
+  --hk-bg: var(--bs-body-bg, #1e2229);
+  --hk-panel: var(--bs-secondary-bg, #252b34);
+  --hk-panel-alt: var(--bs-tertiary-bg, #20252d);
+  --hk-border: var(--bs-border-color, #3a414c);
+  --hk-text: var(--bs-body-color, #e6e9ef);
+  --hk-muted: var(--bs-secondary-color, #9ba5b4);
+  --hk-accent: var(--bs-primary, #2f80ed);
+  color: var(--hk-text);
+  width: min(1120px, 100%);
+  margin: 28px auto 48px;
+  padding: 0 16px;
+}
+
+.stash-hotkeys-page * {
+  box-sizing: border-box;
+}
+
+.hk-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.hk-eyebrow {
+  color: var(--hk-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  margin-bottom: 8px;
+}
+
+.hk-header h1 {
+  color: var(--hk-text);
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.hk-subtitle {
+  color: var(--hk-muted);
+  margin: 9px 0 0;
+  font-size: 14px;
+}
+
+.hk-header-actions,
+.hk-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hk-button {
+  border: 1px solid var(--hk-border);
+  border-radius: 8px;
+  padding: 9px 14px;
+  min-height: 38px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, opacity .15s ease;
+}
+
+.hk-button:disabled {
+  cursor: default;
+  opacity: .48;
+}
+
+.hk-button-primary {
+  background: var(--hk-accent);
+  border-color: var(--hk-accent);
+  color: #fff;
+}
+
+.hk-button-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.hk-button-secondary,
+.hk-button-add {
+  background: var(--hk-panel);
+  color: var(--hk-text);
+}
+
+.hk-button-secondary:hover:not(:disabled),
+.hk-button-add:hover:not(:disabled) {
+  background: var(--hk-panel-alt);
+  border-color: var(--hk-muted);
+}
+
+.hk-toolbar {
+  justify-content: space-between;
+  margin: 0 0 12px;
+}
+
+.hk-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--hk-muted);
+  font-size: 12px;
+}
+
+.hk-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #35b779;
+  box-shadow: 0 0 0 3px rgb(53 183 121 / 12%);
+}
+
+.hk-status-dirty {
+  background: #e0a43b;
+  box-shadow: 0 0 0 3px rgb(224 164 59 / 13%);
+}
+
+.hk-table {
+  overflow: hidden;
+  border: 1px solid var(--hk-border);
+  border-radius: 12px;
+  background: var(--hk-panel);
+}
+
+.hk-table-head,
+.hk-row {
+  display: grid;
+  grid-template-columns: 54px minmax(220px, 1.1fr) minmax(210px, .9fr) 88px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+}
+
+.hk-table-head {
+  color: var(--hk-muted);
+  background: var(--hk-panel-alt);
+  border-bottom: 1px solid var(--hk-border);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.hk-row {
+  min-height: 66px;
+  border-bottom: 1px solid var(--hk-border);
+}
+
+.hk-row:last-child {
+  border-bottom: 0;
+}
+
+.hk-row-disabled {
+  opacity: .48;
+}
+
+.hk-enable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.hk-enable input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--hk-accent);
+  cursor: pointer;
+}
+
+.hk-action select {
+  width: 100%;
+  min-height: 38px;
+  color: var(--hk-text);
+  background: var(--hk-panel-alt);
+  border: 1px solid var(--hk-border);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.hk-shortcut-cell {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hk-key-button {
+  min-height: 36px;
+  min-width: 120px;
+  padding: 7px 12px;
+  color: var(--hk-text);
+  background: var(--hk-panel-alt);
+  border: 1px solid var(--hk-border);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.hk-key-button:hover {
+  border-color: var(--hk-accent);
+}
+
+.hk-key-button.hk-recording {
+  color: #fff;
+  background: var(--hk-accent);
+  border-color: var(--hk-accent);
+  animation: hk-pulse 1.15s ease-in-out infinite;
+}
+
+@keyframes hk-pulse {
+  50% { opacity: .66; }
+}
+
+.hk-conflict {
+  color: #e7ae57;
+  font-size: 11px;
+}
+
+.hk-remove-button {
+  color: var(--hk-muted);
+  background: transparent;
+  border: 0;
+  padding: 7px 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.hk-remove-button:hover {
+  color: #f07878;
+}
+
+.hk-empty {
+  padding: 32px 18px;
+  color: var(--hk-muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.hk-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  color: var(--hk-muted);
+  font-size: 11px;
+}
+
+.hk-alert {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  color: #f0c27b;
+  background: rgb(224 164 59 / 10%);
+  border: 1px solid rgb(224 164 59 / 30%);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+
+@media (max-width: 760px) {
+  .hk-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hk-header-actions {
+    width: 100%;
+  }
+
+  .hk-table-head {
+    display: none;
+  }
+
+  .hk-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .hk-action {
+    grid-column: 2 / 4;
+    grid-row: 1;
+  }
+
+  .hk-shortcut-cell {
+    grid-column: 2;
+  }
+
+  .hk-remove-button {
+    grid-column: 3;
+  }
+
+  .hk-footer {
+    flex-direction: column;
+  }
+}
+
+
+/* Inline entry shown inside Settings → Plugins → StashApp Hotkeys. */
+.hk-settings-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 0;
+  margin: 0;
+}
+
+.hk-settings-entry-copy {
+  min-width: 0;
+}
+
+.hk-settings-entry-copy h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hk-settings-entry-copy .sub-heading {
+  color: var(--bs-secondary-color, #9ba5b4);
+  font-size: 13px;
+}
+
+.hk-open-editor {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .hk-settings-entry {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* Fallback: keep the helper setting invisible if an older Stash build does not patch the settings component. */
+#plugin-stashapp-hotkeys-open_editor {
+  display: none !important;
+}
+.setting:has(#plugin-stashapp-hotkeys-open_editor) {
+  display: none !important;
+}

@@ -1,0 +1,12 @@
+name: StashApp Hotkeys
+description: Customizable keyboard shortcuts for Stash playback and navigation.
+version: 1.0.1
+ui:
+  javascript:
+    - stashapp-hotkeys.js
+  css:
+    - stashapp-hotkeys.css
+settings:
+  open_editor:
+    displayName: Internal editor entry
+    type: BOOLEAN
